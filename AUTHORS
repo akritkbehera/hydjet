@@ -1,0 +1,28 @@
+      -------------------------------------------------------------
+      HYDJET, event generator for simulation of jet quenching and   
+      flow effects in ultrarelativistic heavy ion AA collisions
+      -------------------------------------------------------------
+      This code is merging HYDRO (flow effects), PYTHIA6.4xx (hard 
+      jet production) and PYQUEN (jet quenching)
+      --------------------------------------------------------------
+
+      Igor Lokhtin, SINP MSU, Moscow, RU
+      e-mail: Igor.Lokhtin@cern.ch 
+
+      Main reference for HYDJET and PYQUEN: 
+      I.P. Lokhtin, A.M. Snigirev, Eur. Phys. J. C 46 (2006) 211.
+
+      Reference for PYTHIA6.4:  
+      T.Sjostrand, S. Mrenna and P. Skands, JHEP05 (2006) 026.
+      
+      Reference for JETSET event format:  
+      T.Sjostrand, Comput.Phys.Commun. 82 (1994) 74.  
+      
+      Reference for nuclear shadowing model:
+      K. Tywoniuk, I.C. Arsene, L. Bravina, A. Kaidalov and 
+      E. Zabrodin, Phys. Lett. B 657 (2007) 170.
+      
+      -------------------------------------------------------------- 
+      Web-page: 
+      http://cern.ch/lokhtin/hydro/hydjet.html
+      --------------------------------------------------------------
