@@ -1,0 +1,38 @@
+    
+    !!! NOTE !!! This is short hint, for more detailed documentation please check 
+    doc/Hydjet2. For example one can open documentation with firefox, like:
+
+        firefox doc/Hydjet2 
+
+	---------------------------------------------------------------------------
+	To install HYDJET2 required:
+	1) the FORTRAN compiler
+	2) cmake version >= 3.5 
+    3) C++11 support compiller
+    4) ROOT v5.22 or leter
+	---------------------------------------------------------------------------
+	
+	After repacking .tar archive in hydjet2-x.y.z folder one can build it with/without
+	binary test file.
+
+	---------------------------------------------------------------------------
+	1) Installation on LINUX:
+	---------------------------------------------------------------------------
+
+    To use default mode (with binnary test file) please use shell command
+ 
+		./runconfigure
+
+	The result would be placed to folder ../HYDJET++X.Y.Z:
+		lib/ 		- library folde
+		Hy2Input	- input parameters text file (by default Antares5 tune)
+        hydjet2_test	- test binary file
+        tunes/      - default tunes set (just replace Hy2Input with any of them)
+        RootMacros/ - examples of macros for analyzing the output of the root tuple
+
+    To use HISTO mode (instead of tuple one) for output, please use
+
+        ./runconfigure histo
+
+    For more details please see documentation in doc/html/index.html 
+

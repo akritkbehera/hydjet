@@ -1,0 +1,36 @@
+#!/bin/sh
+
+PyquenDirectory=pyquen-1.5.4
+PythiaDirectory=PYTHIA6
+IfHist=""
+for arg in $* ; do
+  if [ "x$arg" = "xhisto" ] ; then
+    IfHist="--histo-mode"
+  fi
+  done
+
+typeset -a LAV=("NOlxplus")
+HOST=$( echo "`hostname`"| sed 'y/1234567890/          /')
+
+
+ for ITEM in "${LAV[@]}"
+ do
+  if [  $(echo $HOST | cut -d' ' -f1)  == ${ITEM} ] ; then
+  #it's lxplus
+   DEST=$( echo "`lsb_release -i`"| cut -d':' -f2 )
+   if [  $(echo $DEST | cut -d' ' -f1)  == "CentOS" ] ; then
+    #source /cvmfs/sft.cern.ch/lcg/views/LCG_95/x86_64-centos7-gcc8-opt/setup.sh
+    source /cvmfs/sft.cern.ch/lcg/views/LCG_97/x86_64-centos7-gcc9-opt/setup.sh
+    ./configure --build-test --build-pyquen --source-note-centos
+   else
+    source /cvmfs/sft.cern.ch/lcg/views/LCG_97/x86_64-slc6-gcc8-opt/setup.sh
+    ./configure --build-test --build-pyquen --source-note-slc
+   fi
+  else
+   if [[ -d "${PyquenDirectory}" ]]; then
+    ./configure --build-test --PYQUEN-DIR=${PyquenDirectory} --Pythia6-DIR=${PythiaDirectory} ${IfHist}
+   else
+    ./configure --build-test --build-pythia --build-pyquen ${IfHist}
+   fi
+  fi
+ done
